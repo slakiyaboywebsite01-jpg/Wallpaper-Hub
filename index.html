@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WALLPAPER HUB</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #071225;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #0c1c35;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #38bdf8;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: linear-gradient(135deg,#102c50,#071225);
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #b9c8dc;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: 90%;
+  max-width: 450px;
+  padding: 15px;
+  border-radius: 25px;
+  border: 1px solid #38bdf8;
+  background: #0c1c35;
+  color: white;
+}
+
+.categories {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.categories button {
+  background: #142b49;
+  color: white;
+  border: 1px solid #38bdf8;
+  padding: 11px 18px;
+  margin: 5px;
+  border-radius: 20px;
+}
+
+.section-title {
+  padding: 20px;
+  font-size: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  padding: 15px;
+}
+
+.card {
+  background: #10233e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 12px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.card button {
+  width: 100%;
+  padding: 11px;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+
+.premium {
+  color: #facc15;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #0c1c35;
+  color: #9caec5;
+  margin-top: 30px;
+}
+
+@media(min-width:700px) {
+  .gallery {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌌 WALLPAPER HUB</div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#gallery">Wallpapers</a>
+    <a href="#premium">Premium</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <h1>Discover <span>Amazing</span> Wallpapers</h1>
+
+  <p>Your Screen Deserves Something Beautiful.</p>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="🔍 Search wallpapers..."
+  >
+
+</section>
+
+<section class="categories">
+
+  <button onclick="filter('All')">All</button>
+  <button onclick="filter('Nature')">Nature</button>
+  <button onclick="filter('Cars')">Cars</button>
+  <button onclick="filter('Gaming')">Gaming</button>
+  <button onclick="filter('Anime')">Anime</button>
+  <button onclick="filter('Abstract')">Abstract</button>
+
+</section>
+
+<h2 class="section-title" id="gallery">
+  🔥 Latest Wallpapers
+</h2>
+
+<div class="gallery" id="freeGallery"></div>
+
+<h2 class="section-title" id="premium">
+  💎 Premium Wallpapers
+</h2>
+
+<div class="gallery" id="premiumGallery"></div>
+
+<footer>
+  <h3>🌌 WALLPAPER HUB</h3>
+  <p>Your World of Wallpapers</p>
+  <br>
+  <p>© 2026 WALLPAPER HUB</p>
+</footer>
+
+<script>
+
+const wallpapers = [
+
+{
+name:"Beautiful Nature",
+category:"Nature",
+image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700",
+premium:false
+},
+
+{
+name:"Luxury Car",
+category:"Cars",
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700",
+premium:false
+},
+
+{
+name:"Mountain View",
+category:"Nature",
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700",
+premium:false
+},
+
+{
+name:"Gaming Setup",
+category:"Gaming",
+image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700",
+premium:false
+},
+
+{
+name:"Abstract Art",
+category:"Abstract",
+image:"https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=700",
+premium:true
+},
+
+{
+name:"Dreamy Landscape",
+category:"Nature",
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700",
+premium:true
+}
+
+];
+
+let selected = "All";
+
+function createCard(w) {
+
+return `
+<div class="card">
+
+<img src="${w.image}" alt="${w.name}">
+
+<div class="card-info">
+
+<h3>${w.name}</h3>
+
+${w.premium ? '<p class="premium">💎 PREMIUM</p>' : ''}
+
+<button onclick="downloadWallpaper('${w.name}')">
+${w.premium ? 'View Premium' : '⬇ Download'}
+</button>
+
+</div>
+</div>
+`;
+
+}
+
+function displayWallpapers() {
+
+let search = document
+.getElementById("search")
+.value.toLowerCase();
+
+let filtered = wallpapers.filter(w => {
+
+let categoryMatch =
+selected === "All" || w.category === selected;
+
+let searchMatch =
+w.name.toLowerCase().includes(search) ||
+w.category.toLowerCase().includes(search);
+
+return categoryMatch && searchMatch;
+
+});
+
+document.getElementById("freeGallery").innerHTML =
+filtered.filter(w => !w.premium).map(createCard).join("");
+
+document.getElementById("premiumGallery").innerHTML =
+filtered.filter(w => w.premium).map(createCard).join("");
+
+}
+
+function filter(category) {
+
+selected = category;
+displayWallpapers();
+
+}
+
+function downloadWallpaper(name) {
+
+let item = wallpapers.find(w => w.name === name);
+
+if(item.premium) {
+
+alert("Premium wallpapers will be available soon!");
+
+return;
+
+}
+
+let link = document.createElement("a");
+
+link.href = item.image;
+link.download = name + ".jpg";
+link.target = "_blank";
+
+link.click();
+
+}
+
+document.getElementById("search")
+.addEventListener("input", displayWallpapers);
+
+displayWallpapers();
+
+</script>
+
+</body>
+</html>
