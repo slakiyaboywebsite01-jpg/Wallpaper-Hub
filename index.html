@@ -8,143 +8,200 @@
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 body {
-  background: #071225;
-  color: white;
-  font-family: Arial, sans-serif;
+background:#071225;
+color:white;
+font-family:Arial,sans-serif;
 }
 
 header {
-  background: #0c1c35;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+background:#0c1c35;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
 }
 
 .logo {
-  color: #38bdf8;
-  font-size: 23px;
-  font-weight: bold;
+font-size:23px;
+font-weight:bold;
+color:#38bdf8;
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
+color:white;
+text-decoration:none;
+margin:8px;
 }
 
 .hero {
-  text-align: center;
-  padding: 65px 15px;
-  background: linear-gradient(135deg,#102c50,#071225);
+text-align:center;
+padding:65px 15px;
+background:linear-gradient(135deg,#102c50,#071225);
 }
 
 .hero h1 {
-  font-size: 36px;
-  margin-bottom: 15px;
+font-size:36px;
+margin-bottom:15px;
 }
 
 .hero span {
-  color: #38bdf8;
+color:#38bdf8;
 }
 
 .hero p {
-  color: #b9c8dc;
-  margin-bottom: 25px;
+color:#b9c8dc;
+margin-bottom:25px;
 }
 
 .search {
-  width: 90%;
-  max-width: 450px;
-  padding: 15px;
-  border-radius: 25px;
-  border: 1px solid #38bdf8;
-  background: #0c1c35;
-  color: white;
+width:90%;
+max-width:450px;
+padding:15px;
+border-radius:25px;
+border:1px solid #38bdf8;
+background:#0c1c35;
+color:white;
 }
 
 .categories {
-  text-align: center;
-  padding: 25px 10px;
+text-align:center;
+padding:25px 10px;
 }
 
 .categories button {
-  background: #142b49;
-  color: white;
-  border: 1px solid #38bdf8;
-  padding: 11px 18px;
-  margin: 5px;
-  border-radius: 20px;
+background:#142b49;
+color:white;
+border:1px solid #38bdf8;
+padding:11px 18px;
+margin:5px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.categories button:hover {
+background:#0284c7;
 }
 
 .section-title {
-  padding: 20px;
-  font-size: 25px;
+padding:20px;
+font-size:25px;
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  padding: 15px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+padding:15px;
 }
 
 .card {
-  background: #10233e;
-  border-radius: 12px;
-  overflow: hidden;
+background:#10233e;
+border-radius:12px;
+overflow:hidden;
 }
 
 .card img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
+width:100%;
+height:220px;
+object-fit:cover;
+cursor:pointer;
 }
 
 .card-info {
-  padding: 12px;
+padding:12px;
 }
 
 .card h3 {
-  font-size: 15px;
-  margin-bottom: 10px;
+font-size:15px;
+margin-bottom:10px;
 }
 
 .card button {
-  width: 100%;
-  padding: 11px;
-  background: #0284c7;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  margin-top: 8px;
+width:100%;
+padding:11px;
+background:#0284c7;
+color:white;
+border:none;
+border-radius:7px;
+margin-top:8px;
+cursor:pointer;
 }
 
 .premium {
-  color: #facc15;
-  margin: 8px 0;
-  font-size: 12px;
+color:#facc15;
+margin:8px 0;
+font-size:12px;
+}
+
+.empty {
+padding:20px;
+color:#aabbd0;
 }
 
 footer {
-  text-align: center;
-  padding: 30px;
-  background: #0c1c35;
-  color: #9caec5;
-  margin-top: 30px;
+text-align:center;
+padding:30px;
+background:#0c1c35;
+color:#9caec5;
+margin-top:30px;
+}
+
+/* IMAGE VIEWER */
+
+.viewer {
+display:none;
+position:fixed;
+z-index:1000;
+inset:0;
+background:rgba(0,0,0,.96);
+align-items:center;
+justify-content:center;
+flex-direction:column;
+padding:20px;
+}
+
+.viewer img {
+max-width:95%;
+max-height:75vh;
+object-fit:contain;
+}
+
+.viewer button {
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#0284c7;
+color:white;
+cursor:pointer;
+}
+
+.close {
+position:absolute;
+top:15px;
+right:20px;
+font-size:30px;
+background:none !important;
 }
 
 @media(min-width:700px) {
-  .gallery {
-    grid-template-columns: repeat(4,1fr);
-  }
+.gallery {
+grid-template-columns:repeat(4,1fr);
+}
+}
+
+@media(max-width:400px) {
+.hero h1 {
+font-size:28px;
+}
 }
 </style>
 </head>
@@ -152,58 +209,70 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🌌 WALLPAPER HUB</div>
+<div class="logo">🌌 WALLPAPER HUB</div>
 
-  <nav>
-    <a href="#">Home</a>
-    <a href="#gallery">Wallpapers</a>
-    <a href="#premium">Premium</a>
-  </nav>
+<nav>
+<a href="#">Home</a>
+<a href="#gallery">Wallpapers</a>
+<a href="#premium">Premium</a>
+</nav>
 </header>
 
 <section class="hero">
 
-  <h1>Discover <span>Amazing</span> Wallpapers</h1>
+<h1>Discover <span>Amazing</span> Wallpapers</h1>
 
-  <p>Your Screen Deserves Something Beautiful.</p>
+<p>Your Screen Deserves Something Beautiful.</p>
 
-  <input
-    class="search"
-    id="search"
-    placeholder="🔍 Search wallpapers..."
-  >
+<input
+class="search"
+id="search"
+placeholder="🔍 Search wallpapers..."
+>
 
 </section>
 
 <section class="categories">
 
-  <button onclick="filter('All')">All</button>
-  <button onclick="filter('Nature')">Nature</button>
-  <button onclick="filter('Cars')">Cars</button>
-  <button onclick="filter('Gaming')">Gaming</button>
-  <button onclick="filter('Anime')">Anime</button>
-  <button onclick="filter('Abstract')">Abstract</button>
+<button onclick="filterCategory('All')">All</button>
+<button onclick="filterCategory('Nature')">Nature</button>
+<button onclick="filterCategory('Cars')">Cars</button>
+<button onclick="filterCategory('Gaming')">Gaming</button>
+<button onclick="filterCategory('Anime')">Anime</button>
+<button onclick="filterCategory('Abstract')">Abstract</button>
 
 </section>
 
 <h2 class="section-title" id="gallery">
-  🔥 Latest Wallpapers
+🔥 Latest Wallpapers
 </h2>
 
 <div class="gallery" id="freeGallery"></div>
 
 <h2 class="section-title" id="premium">
-  💎 Premium Wallpapers
+💎 Premium Wallpapers
 </h2>
 
 <div class="gallery" id="premiumGallery"></div>
 
 <footer>
-  <h3>🌌 WALLPAPER HUB</h3>
-  <p>Your World of Wallpapers</p>
-  <br>
-  <p>© 2026 WALLPAPER HUB</p>
+<h3>🌌 WALLPAPER HUB</h3>
+<p>Your World of Wallpapers</p>
+<br>
+<p>© 2026 WALLPAPER HUB</p>
 </footer>
+
+<div class="viewer" id="viewer">
+
+<button class="close" onclick="closeViewer()">✕</button>
+
+<img id="viewerImage" alt="Wallpaper preview">
+
+<h3 id="viewerTitle"></h3>
+
+<button id="viewerDownload">⬇ Download Wallpaper</button>
+
+</div>
 
 <script>
 
@@ -212,55 +281,60 @@ const wallpapers = [
 {
 name:"Beautiful Nature",
 category:"Nature",
-image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700",
+image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200",
 premium:false
 },
 
 {
 name:"Luxury Car",
 category:"Cars",
-image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700",
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200",
 premium:false
 },
 
 {
 name:"Mountain View",
 category:"Nature",
-image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700",
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200",
 premium:false
 },
 
 {
 name:"Gaming Setup",
 category:"Gaming",
-image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=700",
+image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1200",
 premium:false
 },
 
 {
 name:"Abstract Art",
 category:"Abstract",
-image:"https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=700",
+image:"https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1200",
 premium:true
 },
 
 {
 name:"Dreamy Landscape",
 category:"Nature",
-image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700",
+image:"https://images.unsplash.com/photo-1500530850847-b586d89ba3ee?w=1200",
 premium:true
 }
 
 ];
 
-let selected = "All";
+let currentCategory="All";
 
 function createCard(w) {
 
 return `
 <div class="card">
 
-<img src="${w.image}" alt="${w.name}">
+<img
+src="${w.image}"
+alt="${w.name}"
+loading="lazy"
+onclick="openViewer('${w.name}')"
+>
 
 <div class="card-info">
 
@@ -269,7 +343,7 @@ return `
 ${w.premium ? '<p class="premium">💎 PREMIUM</p>' : ''}
 
 <button onclick="downloadWallpaper('${w.name}')">
-${w.premium ? 'View Premium' : '⬇ Download'}
+⬇ Download
 </button>
 
 </div>
@@ -280,16 +354,17 @@ ${w.premium ? 'View Premium' : '⬇ Download'}
 
 function displayWallpapers() {
 
-let search = document
+const search=document
 .getElementById("search")
 .value.toLowerCase();
 
-let filtered = wallpapers.filter(w => {
+const filtered=wallpapers.filter(w => {
 
-let categoryMatch =
-selected === "All" || w.category === selected;
+const categoryMatch=
+currentCategory==="All" ||
+w.category===currentCategory;
 
-let searchMatch =
+const searchMatch=
 w.name.toLowerCase().includes(search) ||
 w.category.toLowerCase().includes(search);
 
@@ -297,45 +372,104 @@ return categoryMatch && searchMatch;
 
 });
 
-document.getElementById("freeGallery").innerHTML =
-filtered.filter(w => !w.premium).map(createCard).join("");
+const free=filtered.filter(w=>!w.premium);
+const premium=filtered.filter(w=>w.premium);
 
-document.getElementById("premiumGallery").innerHTML =
-filtered.filter(w => w.premium).map(createCard).join("");
+document.getElementById("freeGallery").innerHTML=
+free.length ? free.map(createCard).join("") :
+'<p class="empty">No free wallpapers found.</p>';
+
+document.getElementById("premiumGallery").innerHTML=
+premium.length ? premium.map(createCard).join("") :
+'<p class="empty">No premium wallpapers found.</p>';
 
 }
 
-function filter(category) {
+function filterCategory(category) {
 
-selected = category;
+currentCategory=category;
 displayWallpapers();
 
 }
 
-function downloadWallpaper(name) {
+function openViewer(name) {
 
-let item = wallpapers.find(w => w.name === name);
+const item=wallpapers.find(w=>w.name===name);
+
+if(!item) return;
 
 if(item.premium) {
-
-alert("Premium wallpapers will be available soon!");
-
+alert("This premium wallpaper is not available for free.");
 return;
+}
+
+document.getElementById("viewerImage").src=item.image;
+document.getElementById("viewerTitle").textContent=item.name;
+
+document.getElementById("viewerDownload").onclick=()=>{
+downloadWallpaper(name);
+};
+
+document.getElementById("viewer").style.display="flex";
 
 }
 
-let link = document.createElement("a");
+function closeViewer() {
 
-link.href = item.image;
-link.download = name + ".jpg";
-link.target = "_blank";
+document.getElementById("viewer").style.display="none";
+document.getElementById("viewerImage").src="";
 
+}
+
+async function downloadWallpaper(name) {
+
+const item=wallpapers.find(w=>w.name===name);
+
+if(!item) return;
+
+if(item.premium) {
+alert("Premium wallpapers will be available soon!");
+return;
+}
+
+try {
+
+const response=await fetch(item.image);
+
+if(!response.ok) throw new Error("Download failed");
+
+const blob=await response.blob();
+
+const url=URL.createObjectURL(blob);
+
+const link=document.createElement("a");
+
+link.href=url;
+link.download=name.replace(/\s+/g,"-")+".jpg";
+
+document.body.appendChild(link);
 link.click();
+link.remove();
+
+URL.revokeObjectURL(url);
+
+} catch(error) {
+
+window.open(item.image,"_blank");
+
+}
 
 }
 
 document.getElementById("search")
-.addEventListener("input", displayWallpapers);
+.addEventListener("input",displayWallpapers);
+
+document.getElementById("viewer")
+.addEventListener("click",function(e){
+
+if(e.target===this) closeViewer();
+
+});
 
 displayWallpapers();
 
