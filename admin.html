@@ -30,14 +30,12 @@ body {
   padding: 30px 25px;
   border-radius: 15px;
   border: 1px solid #244567;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
 }
 
 h1 {
   color: #45b7ff;
   text-align: center;
   font-size: 25px;
-  letter-spacing: 1px;
 }
 
 .subtitle {
@@ -49,7 +47,6 @@ h1 {
 label {
   display: block;
   margin: 15px 0 8px;
-  font-size: 14px;
 }
 
 input {
@@ -75,8 +72,15 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #0875bd;
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffb6b6;
+  font-size: 14px;
 }
 
 .note {
@@ -85,7 +89,6 @@ button:hover {
   font-size: 12px;
   margin-top: 20px;
 }
-
 </style>
 </head>
 
@@ -94,8 +97,7 @@ button:hover {
 <div class="login-box">
 
   <h1>WALLPAPER HUB</h1>
-
-  <p class="subtitle">Administrator Panel</p>
+  <p class="subtitle">Administrator Login</p>
 
   <form id="loginForm">
 
@@ -103,7 +105,7 @@ button:hover {
     <input
       type="email"
       id="email"
-      placeholder="Enter admin email"
+      placeholder="Admin email"
       required
     >
 
@@ -111,13 +113,15 @@ button:hover {
     <input
       type="password"
       id="password"
-      placeholder="Enter password"
+      placeholder="Password"
       required
     >
 
-    <button type="submit">LOGIN</button>
+    <button type="submit" id="loginButton">LOGIN</button>
 
   </form>
+
+  <p id="message"></p>
 
   <p class="note">
     Secure Admin Access<br>
@@ -126,12 +130,95 @@ button:hover {
 
 </div>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBbdAe7BP65rUGRM7NNiViWDHS2a83ml4I",
+  authDomain: "wallpaper--hub.firebaseapp.com",
+  projectId: "wallpaper--hub",
+  storageBucket: "wallpaper--hub.firebasestorage.app",
+  messagingSenderId: "982321533728",
+  appId: "1:982321533728:web:3e312f8e649e57751e3d45"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+async function checkAdmin(user) {
+  const adminRef = doc(db, "admins", user.uid);
+  const adminSnap = await getDoc(adminRef);
+
+  if (adminSnap.exists() &&
+      adminSnap.data().role === "admin") {
+    message.style.color = "#69e6a0";
+    message.textContent = "Admin login successful!";
+    window.location.href = "dashboard.html";
+  } else {
+    await signOut(auth);
+    message.style.color = "#ffb6b6";
+    message.textContent = "You are not authorized as an admin.";
+  }
+}
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  alert("Firebase Login will be connected in the next step.");
+  button.disabled = true;
+  message.textContent = "Please wait...";
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await checkAdmin(result.user);
+
+  } catch (error) {
+    message.textContent = "Login failed. Check your email and password.";
+  }
+
+  button.disabled = false;
 });
+
+onAuthStateChanged(auth, async function(user) {
+  if (user) {
+    try {
+      await checkAdmin(user);
+    } catch (error) {
+      message.textContent = "Could not verify admin access.";
+      await signOut(auth);
+    }
+  }
+});
+
 </script>
 
 </body>
