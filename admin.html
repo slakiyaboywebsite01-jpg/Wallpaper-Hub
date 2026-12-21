@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WALLPAPER HUB - Admin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-box {
+  background: #102743;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  border: 1px solid #244567;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+h1 {
+  color: #45b7ff;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #b7c9dc;
+  text-align: center;
+  margin: 10px 0 28px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #31577d;
+  background: #071426;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 8px;
+  background: #168de0;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0875bd;
+}
+
+.note {
+  text-align: center;
+  color: #91a9c1;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <h1>WALLPAPER HUB</h1>
+
+  <p class="subtitle">Administrator Panel</p>
+
+  <form id="loginForm">
+
+    <label>Email Address</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter admin email"
+      required
+    >
+
+    <label>Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter password"
+      required
+    >
+
+    <button type="submit">LOGIN</button>
+
+  </form>
+
+  <p class="note">
+    Secure Admin Access<br>
+    © 2026 WALLPAPER HUB
+  </p>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  alert("Firebase Login will be connected in the next step.");
+});
+</script>
+
+</body>
+</html>
