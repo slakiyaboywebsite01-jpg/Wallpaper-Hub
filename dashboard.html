@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WALLPAPER HUB - Dashboard</title>
+<title>WALLPAPER HUB ADMIN</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -17,43 +19,120 @@ body {
 
 header {
   background: #102743;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 1px solid #31577d;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-h1 { color: #45b7ff; }
+header h1 {
+  color: #45b7ff;
+  font-size: 22px;
+}
 
-main {
-  max-width: 800px;
+header button {
+  background: #d94343;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 7px;
+}
+
+.container {
+  max-width: 1100px;
   margin: auto;
-  padding: 25px 18px;
+  padding: 20px 15px;
 }
 
-.card {
+.welcome {
   background: #102743;
   padding: 22px;
   border-radius: 12px;
-  margin: 15px 0;
-  border: 1px solid #31577d;
+  margin-bottom: 20px;
 }
 
-.card h2 {
+.welcome h2 {
   color: #45b7ff;
 }
 
-button {
-  padding: 13px 18px;
-  border: none;
-  border-radius: 8px;
-  background: #168de0;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
 }
 
-.logout {
-  background: #d94343;
+.stat {
+  background: #102743;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #244567;
+}
+
+.stat h3 {
+  color: #45b7ff;
+  font-size: 25px;
+}
+
+.stat p {
+  color: #b7c9dc;
+}
+
+.panel {
+  background: #102743;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  color: #45b7ff;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #31577d;
+  background: #071426;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  width: 100%;
+  background: #168de0;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 18px;
+}
+
+.info {
+  color: #a9bfd5;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 </style>
 </head>
@@ -62,32 +141,99 @@ button {
 
 <header>
   <h1>WALLPAPER HUB</h1>
-  <p>ADMIN DASHBOARD</p>
+  <button id="logoutButton">LOGOUT</button>
 </header>
 
-<main>
+<div class="container">
 
-  <div class="card">
+  <div class="welcome">
     <h2>Welcome Admin!</h2>
-    <p>ඔයාගේ Admin Dashboard එකට සාදරයෙන් පිළිගන්නවා.</p>
+    <p>Manage your wallpaper website from here.</p>
   </div>
 
-  <div class="card">
-    <h2>🖼️ Wallpaper Management</h2>
-    <p>Wallpaper Upload පහසුකම ඉදිරියේදී එකතු කරමු.</p>
+  <div class="stats">
+
+    <div class="stat">
+      <h3 id="totalCount">0</h3>
+      <p>Total Wallpapers</p>
+    </div>
+
+    <div class="stat">
+      <h3 id="freeCount">0</h3>
+      <p>Free Wallpapers</p>
+    </div>
+
+    <div class="stat">
+      <h3 id="premiumCount">0</h3>
+      <p>Premium Wallpapers</p>
+    </div>
+
+    <div class="stat">
+      <h3>6</h3>
+      <p>Categories</p>
+    </div>
+
   </div>
 
-  <div class="card">
-    <h2>📊 Website Statistics</h2>
-    <p>දැනට Statistics ලබාගැනීම සකස් කර නැත.</p>
+  <div class="panel">
+
+    <h2>🖼️ Upload Wallpaper</h2>
+
+    <label>Wallpaper Title</label>
+    <input
+      type="text"
+      id="title"
+      placeholder="Enter wallpaper title"
+    >
+
+    <label>Category</label>
+    <select id="category">
+      <option>Anime</option>
+      <option>Cars</option>
+      <option>Gaming</option>
+      <option>Nature</option>
+      <option>Abstract</option>
+      <option>Technology</option>
+    </select>
+
+    <label>Wallpaper Type</label>
+    <select id="type">
+      <option>Free</option>
+      <option>Premium</option>
+    </select>
+
+    <label>Wallpaper Image</label>
+    <input
+      type="file"
+      id="wallpaperFile"
+      accept="image/*"
+    >
+
+    <button class="primary" onclick="demoUpload()">
+      UPLOAD WALLPAPER
+    </button>
+
+    <p class="info">
+      Upload functionality is not connected yet.
+      Firebase Storage setup is required.
+    </p>
+
+    <p id="uploadMessage" class="info"></p>
+
   </div>
 
-  <div class="card">
-    <h2>🔐 Account</h2>
-    <button class="logout" id="logoutButton">LOGOUT</button>
+  <div class="panel">
+
+    <h2>📝 Wallpaper Management</h2>
+
+    <p class="info">
+      Uploaded wallpapers will appear here after
+      Firebase Database and Storage are connected.
+    </p>
+
   </div>
 
-</main>
+</div>
 
 <script type="module">
 
@@ -124,9 +270,26 @@ onAuthStateChanged(auth, async function(user) {
 
 });
 
-document.getElementById("logoutButton").onclick = async function() {
+document.getElementById("logoutButton").onclick =
+async function() {
   await signOut(auth);
   window.location.replace("admin.html");
+};
+
+window.demoUpload = function() {
+
+  const title = document.getElementById("title").value;
+  const file = document.getElementById("wallpaperFile").files[0];
+
+  if (!title || !file) {
+    alert("Please enter a title and select an image.");
+    return;
+  }
+
+  document.getElementById("uploadMessage").textContent =
+    "Demo only: Firebase Storage is not connected yet.";
+
+  alert("Upload is not active yet. We will connect Firebase Storage safely next.");
 };
 
 </script>
