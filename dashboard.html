@@ -9,9 +9,9 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Arial,sans-serif;
  background:#071426;
  color:white;
+ font-family:Arial,sans-serif;
 }
 header{
  background:#102743;
@@ -20,116 +20,110 @@ header{
  justify-content:space-between;
  align-items:center;
 }
-header h1{color:#45b7ff;font-size:22px}
-button{cursor:pointer;font-weight:bold}
-.logout{
- background:#d94343;color:white;border:0;
- padding:11px 17px;border-radius:7px;
+h1,h2{color:#45b7ff}
+button{
+ border:0;
+ padding:12px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.container{max-width:1100px;margin:auto;padding:20px 15px}
-.welcome,.panel,.stat{
- background:#102743;padding:20px;
- border-radius:12px;margin-bottom:20px;
+.logout{background:#d94343;color:white}
+.container{max-width:900px;margin:auto;padding:18px}
+.panel{
+ background:#102743;
+ padding:20px;
+ border-radius:12px;
+ margin-bottom:20px;
 }
-h2{color:#45b7ff}
-.stats{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.stat h3{color:#45b7ff;font-size:25px}
-.stat p,.info{color:#b7c9dc}
-label{display:block;margin:15px 0 8px}
 input,select{
- width:100%;padding:13px;
- border-radius:8px;border:1px solid #31577d;
- background:#071426;color:white;
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border-radius:7px;
+ border:1px solid #31577d;
+ background:#071426;
+ color:white;
 }
+label{display:block}
 .primary{
- width:100%;background:#168de0;color:white;
- border:0;padding:14px;border-radius:8px;
- margin-top:18px;
+ width:100%;
+ background:#168de0;
+ color:white;
 }
-#preview{
- width:180px;aspect-ratio:9/16;
- object-fit:cover;border-radius:10px;
- display:none;margin-top:15px;
+.item{
+ background:#071426;
+ padding:12px;
+ border-radius:9px;
+ margin:12px 0;
 }
-.wallpaper{
- background:#193653;padding:12px;
- border-radius:10px;margin:12px 0;
+.item img{
+ width:100%;
+ max-width:220px;
+ aspect-ratio:9/16;
+ object-fit:cover;
+ border-radius:8px;
 }
-.wallpaper img{
- width:120px;aspect-ratio:9/16;
- object-fit:cover;border-radius:8px;
-}
-@media(min-width:700px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
+.delete{background:#d94343;color:white}
+.info{color:#b7c9dc;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>WALLPAPER HUB</h1>
-<button class="logout" id="logoutButton">LOGOUT</button>
+ <h2>WALLPAPER HUB</h2>
+ <button class="logout" id="logoutButton">LOGOUT</button>
 </header>
 
 <div class="container">
 
-<div class="welcome">
-<h2>Welcome Admin!</h2>
-<p>Manage your wallpaper website.</p>
-</div>
+ <div class="panel">
+  <h2>Welcome Admin!</h2>
+  <p>Manage your wallpapers here.</p>
+  <p id="status" class="info">Connecting...</p>
+ </div>
 
-<div class="stats">
-<div class="stat"><h3 id="totalCount">0</h3><p>Total Wallpapers</p></div>
-<div class="stat"><h3 id="freeCount">0</h3><p>Free Wallpapers</p></div>
-<div class="stat"><h3 id="premiumCount">0</h3><p>Premium Wallpapers</p></div>
-<div class="stat"><h3>6</h3><p>Categories</p></div>
-</div>
+ <div class="panel">
+  <h2>🖼️ Add Wallpaper</h2>
 
-<div class="panel">
-<h2>🖼️ Upload Wallpaper</h2>
+  <label>Wallpaper Title</label>
+  <input id="title" placeholder="Enter title">
 
-<label>Wallpaper Title</label>
-<input id="title" placeholder="Enter wallpaper title">
+  <label>Category</label>
+  <select id="category">
+   <option>Anime</option>
+   <option>Cars</option>
+   <option>Gaming</option>
+   <option>Nature</option>
+   <option>Abstract</option>
+   <option>Technology</option>
+  </select>
 
-<label>Category</label>
-<select id="category">
-<option>Anime</option>
-<option>Cars</option>
-<option>Gaming</option>
-<option>Nature</option>
-<option>Abstract</option>
-<option>Technology</option>
-</select>
+  <label>Wallpaper Type</label>
+  <select id="type">
+   <option>Free</option>
+   <option>Premium</option>
+  </select>
 
-<label>Wallpaper Type</label>
-<select id="type">
-<option>Free</option>
-<option>Premium</option>
-</select>
+  <label>Image URL</label>
+  <input id="imageUrl"
+   placeholder="Paste GitHub image link here">
 
-<label>Wallpaper Image</label>
-<input type="file" id="wallpaperFile" accept="image/jpeg,image/png,image/webp">
+  <p class="info">
+   First upload your image to GitHub, then paste its
+   raw.githubusercontent.com link above.
+  </p>
 
-<img id="preview" alt="Wallpaper preview">
+  <button class="primary" id="addButton">
+   ADD WALLPAPER
+  </button>
+ </div>
 
-<button class="primary" id="uploadButton">
-UPLOAD WALLPAPER
-</button>
-
-<p class="info" id="uploadMessage">
-Choose a 9:16 wallpaper image.
-</p>
-</div>
-
-<div class="panel">
-<h2>📝 Wallpaper Management</h2>
-<div id="wallpaperList"></div>
-</div>
+ <div class="panel">
+  <h2>📋 Wallpaper Management</h2>
+  <div id="wallpaperList">Loading...</div>
+ </div>
 
 </div>
 
@@ -144,17 +138,12 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getStorage,ref,uploadBytes,getDownloadURL
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-import {
- getFirestore,collection,addDoc,
- getDocs,query,orderBy,deleteDoc,doc
+ getFirestore,collection,addDoc,getDocs,
+ deleteDoc,doc,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={
+const firebaseConfig = {
  apiKey:"AIzaSyBbdAe7BP65rUGRM7NNiViWDHS2a83ml4I",
  authDomain:"wallpaper--hub.firebaseapp.com",
  projectId:"wallpaper--hub",
@@ -165,160 +154,143 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-const storage=getStorage(app);
 const db=getFirestore(app);
 
 const ADMIN_UID="XfMTAKZpwvgKN0cHEsVcetq0YdC2";
 
-let currentUser=null;
+let adminReady=false;
 
-onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(auth,async(user)=>{
+
  if(!user || user.uid!==ADMIN_UID){
   await signOut(auth);
   location.replace("admin.html");
   return;
  }
- currentUser=user;
+
+ adminReady=true;
+ document.getElementById("status").textContent=
+ "Connected successfully.";
+
  loadWallpapers();
+
 });
 
-document.getElementById("logoutButton").onclick=async()=>{
+document.getElementById("logoutButton").onclick=
+async()=>{
  await signOut(auth);
  location.replace("admin.html");
 };
 
-const fileInput=document.getElementById("wallpaperFile");
-const preview=document.getElementById("preview");
+document.getElementById("addButton").onclick=
+async()=>{
 
-fileInput.addEventListener("change",()=>{
- const file=fileInput.files[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Please choose an image.");
-  fileInput.value="";
-  return;
- }
-
- if(file.size>10*1024*1024){
-  alert("Image must be smaller than 10 MB.");
-  fileInput.value="";
-  return;
- }
-
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
-});
-
-document.getElementById("uploadButton").onclick=async()=>{
-
- if(!currentUser || currentUser.uid!==ADMIN_UID){
-  alert("Admin login required.");
-  return;
- }
+ if(!adminReady)return;
 
  const title=document.getElementById("title").value.trim();
  const category=document.getElementById("category").value;
  const type=document.getElementById("type").value;
- const file=fileInput.files[0];
- const message=document.getElementById("uploadMessage");
+ const imageUrl=document.getElementById("imageUrl").value.trim();
 
- if(!title || !file){
-  alert("Enter title and choose an image.");
+ if(!title || !imageUrl){
+  alert("Please enter title and image URL.");
   return;
  }
 
- if(!file.type.startsWith("image/") || file.size>10*1024*1024){
-  alert("Choose a valid image under 10 MB.");
+ if(!imageUrl.startsWith("https://raw.githubusercontent.com/")){
+  alert("Please use a GitHub raw image link.");
   return;
  }
 
- const button=document.getElementById("uploadButton");
+ const button=document.getElementById("addButton");
  button.disabled=true;
- message.textContent="Uploading...";
 
  try{
-  const safeName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const imageRef=ref(storage,"wallpapers/"+safeName);
-
-  await uploadBytes(imageRef,file);
-  const imageURL=await getDownloadURL(imageRef);
 
   await addDoc(collection(db,"wallpapers"),{
-   title,
-   category,
-   type,
-   image:imageURL,
-   createdAt:Date.now(),
-   uploadedBy:currentUser.uid
+   title:title,
+   category:category,
+   type:type,
+   imageUrl:imageUrl,
+   createdAt:serverTimestamp()
   });
 
-  message.textContent="Wallpaper uploaded successfully!";
-  document.getElementById("title").value="";
-  fileInput.value="";
-  preview.style.display="none";
+  alert("Wallpaper added successfully!");
 
-  await loadWallpapers();
+  document.getElementById("title").value="";
+  document.getElementById("imageUrl").value="";
+
+  loadWallpapers();
 
  }catch(error){
   console.error(error);
-  message.textContent="Upload failed: "+error.code;
-  alert("Upload failed. Check Firebase Storage, Firestore and Security Rules.");
- }finally{
-  button.disabled=false;
+  alert("Save failed. Check Firestore Security Rules.");
  }
+
+ button.disabled=false;
+
 };
 
 async function loadWallpapers(){
- try{
-  const q=query(collection(db,"wallpapers"),orderBy("createdAt","desc"));
-  const snapshot=await getDocs(q);
 
-  const list=document.getElementById("wallpaperList");
+ const list=document.getElementById("wallpaperList");
+ list.textContent="Loading...";
+
+ try{
+
+  const snapshot=await getDocs(collection(db,"wallpapers"));
+
   list.innerHTML="";
 
-  let free=0,premium=0;
+  if(snapshot.empty){
+   list.textContent="No wallpapers added yet.";
+   return;
+  }
 
-  snapshot.forEach(item=>{
-   const w=item.data();
+  snapshot.forEach((item)=>{
 
-   if(w.type==="Free")free++;
-   if(w.type==="Premium")premium++;
+   const data=item.data();
 
-   const card=document.createElement("div");
-   card.className="wallpaper";
+   const box=document.createElement("div");
+   box.className="item";
 
    const img=document.createElement("img");
-   img.src=w.image;
-   img.alt=w.title;
+   img.src=data.imageUrl;
+   img.alt=data.title || "Wallpaper";
 
-   const heading=document.createElement("h3");
-   heading.textContent=w.title;
+   const title=document.createElement("h3");
+   title.textContent=data.title || "";
 
    const details=document.createElement("p");
-   details.textContent=w.category+" • "+w.type;
+   details.textContent=(data.category || "")+" | "+(data.type || "");
 
    const del=document.createElement("button");
-   del.className="logout";
+   del.className="delete";
    del.textContent="DELETE";
 
    del.onclick=async()=>{
-    alert("Delete function requires Storage cleanup and secure permission setup.");
+
+    if(!confirm("Delete this wallpaper?"))return;
+
+    try{
+     await deleteDoc(doc(db,"wallpapers",item.id));
+     loadWallpapers();
+    }catch(error){
+     alert("Delete failed. Check Firestore Rules.");
+    }
+
    };
 
-   card.append(img,heading,details,del);
-   list.appendChild(card);
-  });
+   box.append(img,title,details,del);
+   list.appendChild(box);
 
-  document.getElementById("totalCount").textContent=snapshot.size;
-  document.getElementById("freeCount").textContent=free;
-  document.getElementById("premiumCount").textContent=premium;
+  });
 
  }catch(error){
   console.error(error);
-  document.getElementById("wallpaperList").textContent=
-   "Database is not ready yet.";
+  list.textContent="Could not load wallpapers. Check Firestore Rules.";
  }
+
 }
 
 </script>
